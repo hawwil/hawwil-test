@@ -467,7 +467,9 @@ input:focus,input:focus-visible{outline:none}
 .fhead{display:flex;align-items:center;gap:10px;padding:10px 12px}
 .fhead img{width:38px;height:38px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:#fff}
 .fhead b{display:block;font-size:14px}.fhead small{font-size:11px;opacity:.75}
-.fx{margin-inline-start:auto;border:0;background:none;color:#fff;font-size:30px;line-height:1;padding:4px 8px;cursor:pointer}
+.fhead>div{flex:1;min-width:0}
+.fsnd{border:0;background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}.fsnd[hidden]{display:none}.fsnd svg{width:20px;height:20px}
+.fx{border:0;background:none;color:#fff;font-size:30px;line-height:1;padding:4px 8px;cursor:pointer}
 .fmedia{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#111}
 .fmedia img,.fmedia video{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .fmedia.smp{background:linear-gradient(160deg,#1d2b44,#0f1c2e 60%,#050a11)}
@@ -831,7 +833,7 @@ input:focus,input:focus-visible{outline:none}
 
 <div class="fview" id="fview" hidden role="dialog" aria-modal="true">
   <div class="fbars" id="fbars"></div>
-  <div class="fhead"><img id="fvLogo" alt=""><div><b id="fvName"></b><small id="fvTime"></small></div><button class="fx" id="fvX" type="button" data-i18n-aria="feedClose" aria-label="إغلاق">×</button></div>
+  <div class="fhead"><img id="fvLogo" alt=""><div><b id="fvName"></b><small id="fvTime"></small></div><button class="fsnd" id="fvSnd" type="button" hidden></button><button class="fx" id="fvX" type="button" data-i18n-aria="feedClose" aria-label="إغلاق">×</button></div>
   <div class="fmedia" id="fvMedia"></div>
   <div class="fcap" id="fvCap"></div>
   <div class="facts"><a id="fvWa" target="_blank" rel="noopener" data-i18n="restWa">واتساب</a><a class="ig" id="fvIg" target="_blank" rel="noopener" data-i18n="feedOpenIg">فتح على إنستغرام</a></div>
@@ -2524,7 +2526,7 @@ var I18N = {
     restPayBtn: 'ادفع',     restMerchNo: 'رقم التاجر:',     relNone: 'العلاقة (اختياري)', relAria: 'العلاقة', rel_friend: 'صديق', rel_wife: 'زوجة', rel_husband: 'زوج', rel_mother: 'أم', rel_father: 'أب', rel_brother: 'أخ', rel_sister: 'أخت', rel_son: 'ابن', rel_daughter: 'بنت', rel_relative: 'قريب', rel_seller: 'بائع',
     hardRef: 'تحديث التطبيق (مسح الكاش)', hardRefS: 'تحديث التطبيق', moreT: 'المزيد', hardRefDone: 'تم. بيعيد التحميل...',
     rpinOn: 'تثبيت', rpinOff: 'إلغاء التثبيت',
-    tabAid: 'المساعدات', asegL: 'روابط التسجيل', asegN: 'أرقام المؤسسات', numFree: 'اتصال مجاني', numVer: 'تم التحقق بالاتصال', numCall: 'اتصل', numNote: 'أرقام جرّبناها بالاتصال وتأكدنا منها. حوّل مش جهة مساعدات، وما بيطلب منك أي بيانات.', aidPick: 'اختار نوع المساعدة', aidAll: 'الكل', aidOpen: 'افتح رابط التسجيل', aidVer: 'تم التحقق', aidDue: 'آخر موعد', aidUpd: 'آخر مراجعة للروابط', aidEmpty: 'ما في روابط شغالة بهالنوع هلأ.', aidChkT: 'افحص رابط قبل ما تفتحه', aidChkPh: 'الصق الرابط هنا', aidChkBtn: 'افحص', aidNote: 'حوّل بيعرض روابط تسجيل راجعناها يدوياً، وما بيطلب منك أي بيانات. لا تعطي هويتك أو بياناتك إلا لجهة رسمية بتعرفها، وحوّل مش جهة مساعدات.', aidR_empty: 'الصق الرابط أول.', aidR_ok: '✅ رابط موثق: ', aidR_end: '⚠️ رابط معروف، بس التسجيل منتهي: ', aidR_bad: '❌ رابط نصب معروف. لا تفتحه ولا تكتب أي بيانات.', aidR_host: '⚠️ نفس موقع الجهة اللي بقائمتنا، بس هاد الرابط بالذات مش عندنا. تأكد منه قبل ما تكتب بياناتك: ', aidR_unk: 'ℹ️ الرابط مش موجود بقائمتنا. هاد ما يعني إنه نصب، بس لا تعطي بياناتك إلا لجهة بتعرفها.', tabRest: 'الدليل', restPickCat: 'اختار التصنيف', restTitle: 'الدليل', restSearch: 'ابحث عن محل', restDisc: 'حوّل بيجهّز كود الدفع بس، وما بتضمن الخدمة. التعامل مع المحل مسؤولية الطرفين.', restIg: 'انستغرام', restFb: 'فيسبوك', restCall: 'اتصال', restWa: 'واتساب', cat_all: 'الكل', cat_restaurants: 'مطاعم', cat_cafes: 'كافيهات', cat_sweets: 'حلويات', cat_pharmacies: 'صيدليات', cat_library: 'مكتبات وقرطاسية', cat_meats: 'لحوم ومجمدات', cat_clothes: 'ملابس وأحذية', cat_packaging: 'مستلزمات التغليف', cat_gateaux: 'جاتوهات', cat_supermarkets: 'سوبرماركت', cat_offices: 'مكاتب', cat_taxis: 'مكاتب تاكسيات', cat_malls: 'مولات تجارية', cat_delivery: 'شركات التوصيل', cat_stands: 'بسطات', restNA: 'غير متاح', restEmpty: 'ما في مطاعم لسا.', restMerchant: 'دفع لتاجر', cat_makhraz: 'مخراز', cat_beauty: 'صالونات تجميل', cat_evening: 'سواريهات وبدل زفاف', feedTitle: 'جديد المحلات', feedClose: 'إغلاق', feedOpenIg: 'فتح على إنستغرام', feedNow: 'الآن', feedMin: 'منذ {n} دقيقة', feedHr: 'منذ {n} ساعة', feedDay: 'منذ {n} يوم', feedPost: 'منشور', feedReel: 'ريلز', feedSample: 'منشور تجريبي', feedSampleCap: 'هذا منشور تجريبي لمعاينة الميزة. ستظهر هنا منشورات المحل الحقيقية من إنستغرام مع نصّها.',
+    feedMute: 'كتم الصوت', feedUnmute: 'تشغيل الصوت', tabAid: 'المساعدات', asegL: 'روابط التسجيل', asegN: 'أرقام المؤسسات', numFree: 'اتصال مجاني', numVer: 'تم التحقق بالاتصال', numCall: 'اتصل', numNote: 'أرقام جرّبناها بالاتصال وتأكدنا منها. حوّل مش جهة مساعدات، وما بيطلب منك أي بيانات.', aidPick: 'اختار نوع المساعدة', aidAll: 'الكل', aidOpen: 'افتح رابط التسجيل', aidVer: 'تم التحقق', aidDue: 'آخر موعد', aidUpd: 'آخر مراجعة للروابط', aidEmpty: 'ما في روابط شغالة بهالنوع هلأ.', aidChkT: 'افحص رابط قبل ما تفتحه', aidChkPh: 'الصق الرابط هنا', aidChkBtn: 'افحص', aidNote: 'حوّل بيعرض روابط تسجيل راجعناها يدوياً، وما بيطلب منك أي بيانات. لا تعطي هويتك أو بياناتك إلا لجهة رسمية بتعرفها، وحوّل مش جهة مساعدات.', aidR_empty: 'الصق الرابط أول.', aidR_ok: '✅ رابط موثق: ', aidR_end: '⚠️ رابط معروف، بس التسجيل منتهي: ', aidR_bad: '❌ رابط نصب معروف. لا تفتحه ولا تكتب أي بيانات.', aidR_host: '⚠️ نفس موقع الجهة اللي بقائمتنا، بس هاد الرابط بالذات مش عندنا. تأكد منه قبل ما تكتب بياناتك: ', aidR_unk: 'ℹ️ الرابط مش موجود بقائمتنا. هاد ما يعني إنه نصب، بس لا تعطي بياناتك إلا لجهة بتعرفها.', tabRest: 'الدليل', restPickCat: 'اختار التصنيف', restTitle: 'الدليل', restSearch: 'ابحث عن محل', restDisc: 'حوّل بيجهّز كود الدفع بس، وما بتضمن الخدمة. التعامل مع المحل مسؤولية الطرفين.', restIg: 'انستغرام', restFb: 'فيسبوك', restCall: 'اتصال', restWa: 'واتساب', cat_all: 'الكل', cat_restaurants: 'مطاعم', cat_cafes: 'كافيهات', cat_sweets: 'حلويات', cat_pharmacies: 'صيدليات', cat_library: 'مكتبات وقرطاسية', cat_meats: 'لحوم ومجمدات', cat_clothes: 'ملابس وأحذية', cat_packaging: 'مستلزمات التغليف', cat_gateaux: 'جاتوهات', cat_supermarkets: 'سوبرماركت', cat_offices: 'مكاتب', cat_taxis: 'مكاتب تاكسيات', cat_malls: 'مولات تجارية', cat_delivery: 'شركات التوصيل', cat_stands: 'بسطات', restNA: 'غير متاح', restEmpty: 'ما في مطاعم لسا.', restMerchant: 'دفع لتاجر', cat_makhraz: 'مخراز', cat_beauty: 'صالونات تجميل', cat_evening: 'سواريهات وبدل زفاف', feedTitle: 'جديد المحلات', feedClose: 'إغلاق', feedOpenIg: 'فتح على إنستغرام', feedNow: 'الآن', feedMin: 'منذ {n} دقيقة', feedHr: 'منذ {n} ساعة', feedDay: 'منذ {n} يوم', feedPost: 'منشور', feedReel: 'ريلز', feedSample: 'منشور تجريبي', feedSampleCap: 'هذا منشور تجريبي لمعاينة الميزة. ستظهر هنا منشورات المحل الحقيقية من إنستغرام مع نصّها.',
     brand: 'حوّل', themeAria: 'تبديل العرض نهاري أو ليلي', offline: 'بدون إنترنت',
     payTo: 'بدك تدفع إلى', driver: 'سائق', merchant: 'تاجر', friend: 'صديق',
     payMethod: 'اختار وسيلة الدفع', m_jawwal: 'جوال باي', m_palpay: 'بال باي', m_bop: 'بنك فلسطين', soon: 'قريباً',
@@ -2567,7 +2569,7 @@ var I18N = {
     restPayBtn: 'Pay',     restMerchNo: 'Merchant number:',     relNone: 'Relationship (optional)', relAria: 'Relationship', rel_friend: 'Friend', rel_wife: 'Wife', rel_husband: 'Husband', rel_mother: 'Mother', rel_father: 'Father', rel_brother: 'Brother', rel_sister: 'Sister', rel_son: 'Son', rel_daughter: 'Daughter', rel_relative: 'Relative', rel_seller: 'Seller',
     hardRef: 'Refresh app (clear cache)', hardRefS: 'Refresh app', moreT: 'More', hardRefDone: 'Done. Reloading...',
     rpinOn: 'Pin', rpinOff: 'Unpin',
-    tabAid: 'Aid', asegL: 'Registration links', asegN: 'Organization numbers', numFree: 'Toll-free', numVer: 'Verified by calling', numCall: 'Call', numNote: 'Numbers we called and confirmed ourselves. Hawwil is not an aid organization and never asks you for any data.', aidPick: 'Choose the type of aid', aidAll: 'All', aidOpen: 'Open registration link', aidVer: 'Verified', aidDue: 'Deadline', aidUpd: 'Links last reviewed', aidEmpty: 'No open links for this type right now.', aidChkT: 'Check a link before opening it', aidChkPh: 'Paste the link here', aidChkBtn: 'Check', aidNote: 'Hawwil lists registration links we reviewed by hand and never asks you for any data. Only give your ID or personal details to an official body you know. Hawwil is not an aid organization.', aidR_empty: 'Paste the link first.', aidR_ok: '✅ Verified link: ', aidR_end: '⚠️ Known link, but registration has ended: ', aidR_bad: '❌ Known scam link. Do not open it or enter any data.', aidR_host: '⚠️ Same site as an organization on our list, but this exact link is not on it. Double-check before entering your data: ', aidR_unk: 'ℹ️ This link is not on our list. That does not mean it is a scam, but only give your data to a body you know.', tabRest: 'Directory', restPickCat: 'Choose a category', restTitle: 'Directory', restSearch: 'Search shops', restDisc: 'Hawwil only prepares the payment code and does not guarantee the service. Dealing with the shop is between you and them.', restIg: 'Instagram', restFb: 'Facebook', restCall: 'Call', restWa: 'WhatsApp', cat_all: 'All', cat_restaurants: 'Restaurants', cat_cafes: 'Cafes', cat_sweets: 'Sweets', cat_pharmacies: 'Pharmacies', cat_library: 'Books & stationery', cat_meats: 'Meat & frozen', cat_clothes: 'Clothing & shoes', cat_packaging: 'Packaging supplies', cat_gateaux: 'Cakes', cat_supermarkets: 'Supermarkets', cat_offices: 'Offices', cat_taxis: 'Taxi offices', cat_malls: 'Shopping malls', cat_delivery: 'Delivery companies', cat_stands: 'Stands', restNA: 'Not available', restEmpty: 'No restaurants yet.', restMerchant: 'Merchant payment', cat_makhraz: 'Outlet stores', cat_beauty: 'Beauty salons', cat_evening: 'Evening & wedding wear', feedTitle: 'New from shops', feedClose: 'Close', feedOpenIg: 'Open on Instagram', feedNow: 'now', feedMin: '{n}m ago', feedHr: '{n}h ago', feedDay: '{n}d ago', feedPost: 'Post', feedReel: 'Reel', feedSample: 'Sample post', feedSampleCap: 'This is a sample post to preview the feature. Real Instagram posts from the shop will appear here with their captions.',
+    feedMute: 'Mute', feedUnmute: 'Unmute', tabAid: 'Aid', asegL: 'Registration links', asegN: 'Organization numbers', numFree: 'Toll-free', numVer: 'Verified by calling', numCall: 'Call', numNote: 'Numbers we called and confirmed ourselves. Hawwil is not an aid organization and never asks you for any data.', aidPick: 'Choose the type of aid', aidAll: 'All', aidOpen: 'Open registration link', aidVer: 'Verified', aidDue: 'Deadline', aidUpd: 'Links last reviewed', aidEmpty: 'No open links for this type right now.', aidChkT: 'Check a link before opening it', aidChkPh: 'Paste the link here', aidChkBtn: 'Check', aidNote: 'Hawwil lists registration links we reviewed by hand and never asks you for any data. Only give your ID or personal details to an official body you know. Hawwil is not an aid organization.', aidR_empty: 'Paste the link first.', aidR_ok: '✅ Verified link: ', aidR_end: '⚠️ Known link, but registration has ended: ', aidR_bad: '❌ Known scam link. Do not open it or enter any data.', aidR_host: '⚠️ Same site as an organization on our list, but this exact link is not on it. Double-check before entering your data: ', aidR_unk: 'ℹ️ This link is not on our list. That does not mean it is a scam, but only give your data to a body you know.', tabRest: 'Directory', restPickCat: 'Choose a category', restTitle: 'Directory', restSearch: 'Search shops', restDisc: 'Hawwil only prepares the payment code and does not guarantee the service. Dealing with the shop is between you and them.', restIg: 'Instagram', restFb: 'Facebook', restCall: 'Call', restWa: 'WhatsApp', cat_all: 'All', cat_restaurants: 'Restaurants', cat_cafes: 'Cafes', cat_sweets: 'Sweets', cat_pharmacies: 'Pharmacies', cat_library: 'Books & stationery', cat_meats: 'Meat & frozen', cat_clothes: 'Clothing & shoes', cat_packaging: 'Packaging supplies', cat_gateaux: 'Cakes', cat_supermarkets: 'Supermarkets', cat_offices: 'Offices', cat_taxis: 'Taxi offices', cat_malls: 'Shopping malls', cat_delivery: 'Delivery companies', cat_stands: 'Stands', restNA: 'Not available', restEmpty: 'No restaurants yet.', restMerchant: 'Merchant payment', cat_makhraz: 'Outlet stores', cat_beauty: 'Beauty salons', cat_evening: 'Evening & wedding wear', feedTitle: 'New from shops', feedClose: 'Close', feedOpenIg: 'Open on Instagram', feedNow: 'now', feedMin: '{n}m ago', feedHr: '{n}h ago', feedDay: '{n}d ago', feedPost: 'Post', feedReel: 'Reel', feedSample: 'Sample post', feedSampleCap: 'This is a sample post to preview the feature. Real Instagram posts from the shop will appear here with their captions.',
     brand: 'Hawwil', themeAria: 'Switch day or night mode', offline: 'Works offline',
     payTo: 'Pay to', driver: 'Driver', merchant: 'Merchant', friend: 'Friend',
     payMethod: 'Choose payment method', m_jawwal: 'Jawwal Pay', m_palpay: 'PalPay', m_bop: 'Bank of Palestine', soon: 'Soon',
@@ -3425,9 +3427,14 @@ function feedShow() {
   $('fvTime').textContent = feedAgo(it.ts) + ' · ' + tr(it.type === 'VIDEO' ? 'feedReel' : 'feedPost');
   var m = $('fvMedia'); m.innerHTML = ''; m.className = 'fmedia' + (it.smp ? ' smp' : '');
   var md = (it.media || [])[0] || {}, el;
-  if (md.t === 'video' && md.u) { el = document.createElement('video'); el.src = md.u; if (md.th) el.poster = md.th; el.playsInline = true; el.autoplay = true; el.muted = false; el.setAttribute('playsinline', ''); el.addEventListener('ended', feedNext); }
-  else { el = document.createElement('img'); el.alt = ''; el.src = md.u || md.th || restLogo(g.r); }
+  if (md.t === 'video' && md.u && !it.vbad) {
+    el = fvVideo(); el.poster = md.th || ''; el.src = md.u; el.muted = fvMuted;
+  }
+  else { el = document.createElement('img'); el.alt = ''; el.src = (md.t === 'video' ? md.th : md.u || md.th) || restLogo(g.r); }
   m.appendChild(el);
+  if (el.tagName === 'VIDEO') {
+    var pr = el.play(); if (pr && pr.catch) pr.catch(function () { el.muted = fvMuted = true; fvSndIcon(); el.play().catch(function () {}); });
+  }
   if (it.smp) { var tg = document.createElement('span'); tg.className = 'ftag'; tg.textContent = tr('feedSample'); m.appendChild(tg); }
   ['prev', 'next'].forEach(function (k) { var z = document.createElement('div'); z.className = 'fnav ' + k; z.dataset.k = k; m.appendChild(z); });
   $('fvCap').textContent = it.cap || '';
@@ -3438,7 +3445,8 @@ function feedShow() {
     var bar = bars.children[fvI].firstChild; bar.style.transition = 'none'; bar.style.width = '0';
     requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.transition = 'width ' + FV_MS + 'ms linear'; bar.style.width = '100%'; }); });
     fvLeft = FV_MS; fvT0 = Date.now(); fvT = setTimeout(feedNext, FV_MS);
-  } else { bars.children[fvI].firstChild.style.width = '100%'; }
+  } else { var vb = bars.children[fvI].firstChild; vb.style.transition = 'none'; vb.style.width = '0'; }
+  $('fvSnd').hidden = el.tagName !== 'VIDEO'; fvSndIcon();
 }
 function feedNext() { var g = FG[fvG]; if (g && fvI < g.items.length - 1) { fvI++; feedShow(); } else if (fvG < FG.length - 1) { fvG++; fvI = 0; feedShow(); } else feedClose(); }
 function feedPrev() { if (fvI > 0) { fvI--; feedShow(); } else if (fvG > 0) { fvG--; fvI = FG[fvG].items.length - 1; feedShow(); } else feedShow(); }
@@ -3473,6 +3481,34 @@ function feedResume() {
   m.addEventListener('pointerup', function (e) { up(e, Math.abs(e.clientX - x0) < 20); });
   m.addEventListener('pointercancel', function (e) { up(e, false); });
 })();
+
+// فيديو واحد يُعاد استخدامه: يبدأ مكتوم الصوت (شرط التشغيل التلقائي في المتصفحات)، والمستخدم يفعّل الصوت بزر
+var fvVid = null, fvMuted = true;
+function fvVideo() {
+  if (fvVid) { fvVid.pause(); return fvVid; }
+  var v = fvVid = document.createElement('video');
+  v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.preload = 'auto';
+  v.addEventListener('ended', function () { if (!$('fview').hidden) feedNext(); });
+  v.addEventListener('timeupdate', function () {
+    var b = $('fbars').children[fvI]; if (b && v.duration) b.firstChild.style.width = (v.currentTime / v.duration * 100) + '%';
+  });
+  v.addEventListener('error', function () {          // رابط الفيديو لا يعمل: نعرض الصورة المصغّرة بدلاً منه
+    var g = FG[fvG], it = g && g.items[fvI]; if (!it || $('fview').hidden) return;
+    it.vbad = 1; feedShow();
+  });
+  return v;
+}
+function fvSndIcon() {
+  var b = $('fvSnd');
+  b.innerHTML = fvMuted
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  b.setAttribute('aria-label', tr(fvMuted ? 'feedUnmute' : 'feedMute'));
+}
+$('fvSnd').addEventListener('click', function () {
+  fvMuted = !fvMuted; fvSndIcon();
+  if (fvVid) { fvVid.muted = fvMuted; if (fvVid.paused) fvVid.play().catch(function () {}); }
+});
 $('fvX').addEventListener('click', feedClose);
 document.addEventListener('keydown', function (e) { if ($('fview').hidden) return; if (e.key === 'Escape') feedClose(); });
 $('fvIg').addEventListener('click', function () { clearTimeout(fvT); });
