@@ -3569,6 +3569,7 @@ function restLinks(r) {
     if (!x[1]) return;
     var a = document.createElement('a'); a.href = x[1]; a.innerHTML = ic[x[0]] + '<span>' + tr(x[2]) + (x[3] ? ' ' + x[3] : '') + (x[4] ? ' \u2066' + x[4] + '\u2069' : '') + '</span>';
     if (x[0] !== 'tel') { a.target = '_blank'; a.rel = 'noopener'; }
+    a.addEventListener('click', function () { track(x[0] + '-' + r.id); });
     box.appendChild(a);
   });
   box.hidden = !box.children.length;
@@ -3989,6 +3990,13 @@ $('qrPaySave').addEventListener('click', function () {
   if (!qrCur) return;
   qrShare(qrCard(qrCur.link, qrCur.nm || (lang === 'en' ? 'Pay me with Hawwil' : 'ادفع لي بحوّل'), METHODS[qrCur.w].name, qrBase().replace(/^https?:\/\//, ''), fmt(qrCur.p)), 'hawwil-pay-qr.png');
 });
+// رابط مباشر لصفحة محل بالدليل:  ?s=معرّف-المحل
+function shopOpen() {
+  var q = new URLSearchParams(location.search), id = q.get('s'); if (!id) return false;
+  try { history.replaceState(history.state, '', location.pathname); } catch (e) {}
+  var r = restById(id); if (!r) return false;
+  openRest(r); track('link-' + r.id); return true;
+}
 // فتح رابط دفع جاي من QR
 var lnkData = null;
 function lnkOpen() {
@@ -4024,8 +4032,9 @@ $('lnkGo').addEventListener('click', function () {
     $('toast').textContent = tr('purged').replace('{n}', pn0); $('toast').hidden = false;
     setTimeout(function () { $('toast').hidden = true; }, 6000);
   }
-  if (!load('seen')) openOnb();
-  lnkOpen();
+  var shp = shopOpen();
+  if (!load('seen') && !shp) openOnb();
+  if (!shp) lnkOpen();
   bkOpen();
 })();
 </script>
